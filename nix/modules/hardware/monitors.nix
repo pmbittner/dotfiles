@@ -1,7 +1,7 @@
 { lib, ... }:
 {
   # Names of the monitors (Wayland output names, see `hyprctl monitors`).
-  # They are set per machine in configuration.nix. Waybar uses them directly;
+  # They are set per machine in hosts/<name>/default.nix. Waybar uses them directly;
   # Hyprland gets them through a generated file (see home/hyprland.nix).
   # Home-manager modules read them as `osConfig.dotfiles.monitors`.
   options.dotfiles.monitors = {

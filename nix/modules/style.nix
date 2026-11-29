@@ -21,7 +21,8 @@ in
   #
   # Stylix generates app themes from one color scheme. Most of its targets run
   # through home-manager, see home.nix for which programs are managed by it.
-  # The stylix NixOS module itself is imported in configuration.nix.
+  # The stylix NixOS module itself is imported in desktop/hyprland.nix, the
+  # only desktop with themes so far.
 
   stylix = {
     enable = true;

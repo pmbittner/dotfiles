@@ -1,13 +1,18 @@
 # Entry point for nixos-rebuild (NixOS 26.05 and later).
 #
-# Builds the system from the nixpkgs pinned with lon (./lon.lock), instead of
-# a channel or <nixpkgs>. nixos-rebuild finds this file through
-# /etc/nixos/system.nix (see configuration.nix), so a plain
-# `sudo nixos-rebuild switch` uses the pin. pb-nixos-rebuild-switch passes
-# it explicitly with --file.
+# One system per machine, each built from the nixpkgs pinned with lon
+# (./lon.lock) instead of a channel or <nixpkgs>. A machine's attribute is its
+# host name; its configuration is ./hosts/<name>.
+#
+# The first build of a machine names it explicitly:
+#   sudo nixos-rebuild switch --file ~/nix/system.nix --attr <name>
+# After that, the machine's /etc/nixos/system.nix (written by common.nix)
+# selects its own attribute, so a plain `sudo nixos-rebuild switch` works,
+# and pb-nixos-rebuild-switch passes `--attr $(hostname)`.
 let
   sources = import ./lon.nix;
+  machine = name: import "${sources.nixpkgs}/nixos" { configuration = ./hosts/${name}; };
 in
-import "${sources.nixpkgs}/nixos" {
-  configuration = ./configuration.nix;
+{
+  perry = machine "perry";
 }

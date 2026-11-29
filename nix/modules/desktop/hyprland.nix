@@ -1,5 +1,41 @@
 { pkgs, unstable, username, ... }:
+let
+  sources = import ../../lon.nix;
+in
 {
+  # The Hyprland desktop: the compositor, the programs around it (waybar, rofi,
+  # dunst, wlogout, the Pokémon) and the themes (style.nix). A machine imports
+  # exactly one desktop module (switching needs a reboot).
+  imports = [
+    (import sources.stylix).nixosModules.stylix # used in ../style.nix
+    ../style.nix
+    ../hardware/monitors.nix
+  ];
+
+  # The programs whose config home-manager manages (see ../home.nix and
+  # docs/STYLE.md); their colors and fonts come from stylix (../style.nix).
+  home-manager.users.${username}.imports = [
+    ../home/dunst.nix
+    ../home/hyprland.nix
+    ../home/kitty.nix
+    ../home/rofi.nix
+    ../home/waybar.nix
+    ../home/waybar-pokemon.nix
+    ../home/wlogout.nix
+  ];
+
+  # File manager. xfconf stores Thunar's settings, tumbler creates the
+  # thumbnails of images. (Gnome brings its own file manager.)
+  programs.thunar.enable = true;
+  programs.xfconf.enable = true;
+  services.tumbler.enable = true;
+
+  # Blueman: installs blueman-manager (the GTK window for pairing, trusting,
+  # connecting and removing devices) and the D-Bus service it needs.
+  # Opened by clicking the bluetooth module in waybar. We do not use the tray
+  # applet (blueman-applet), as waybar shows the status itself.
+  services.blueman.enable = true;
+
   # Use Hyprland
   programs.hyprland = {
     enable = true;

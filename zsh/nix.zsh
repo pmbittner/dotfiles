@@ -8,14 +8,16 @@
 pb-nix-pinned-source () {
   nix-instantiate --eval --expr "toString (import $HOME/nix/lon.nix).$1" | tr -d '"'
 }
-# Builds the system from the pinned nixpkgs through ~/nix/system.nix.
-# (A plain `sudo nixos-rebuild switch` does the same through
-# /etc/nixos/system.nix, once that file exists after the first rebuild.)
+# Builds this machine's system (the attribute named like its host name) from
+# the pinned nixpkgs through ~/nix/system.nix. (A plain `sudo nixos-rebuild
+# switch` does the same through /etc/nixos/system.nix, once that file exists
+# after the first rebuild.)
 # Afterwards, the last chosen desktop theme is applied again, as the rebuild
-# activates the default theme (see bin/theme.sh).
+# activates the default theme (see bin/theme.sh). Only desktops with themes
+# write /etc/dotfiles/themes (Hyprland, see nix/modules/style.nix).
 pb-nixos-rebuild-switch () {
-  sudo nixos-rebuild switch --file "$HOME/nix/system.nix" || return
-  if [ -x "$HOME/bin/theme.sh" ] && [ -n "$WAYLAND_DISPLAY" ]; then
+  sudo nixos-rebuild switch --file "$HOME/nix/system.nix" --attr "${HOST%%.*}" || return
+  if [ -x "$HOME/bin/theme.sh" ] && [ -e /etc/dotfiles/themes ] && [ -n "$WAYLAND_DISPLAY" ]; then
     "$HOME/bin/theme.sh" restore
   fi
 }

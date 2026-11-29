@@ -1,6 +1,6 @@
 { config, osConfig, ... }:
 let
-  # Monitor names are set in configuration.nix (dotfiles.monitors).
+  # Monitor names are set per machine in hosts/<name>/default.nix (dotfiles.monitors).
   monitors = osConfig.dotfiles.monitors;
 
   # Both bars get the same height. Without it, each bar is only as high as its

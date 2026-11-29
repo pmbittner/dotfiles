@@ -1,8 +1,8 @@
 { lib, pkgs, ... }:
 let
   # Default programs: which program opens which file types. This is the
-  # single place to change them. Thunar, Firefox, kitty, xdg-open (and with
-  # it ranger and pb-open) follow it. See docs/DESKTOP.md, "Default programs".
+  # single place to change them. The file managers (Thunar, Nautilus),
+  # Firefox, kitty, xdg-open (and with it ranger and pb-open) follow it. See docs/DESKTOP.md, "Default programs".
   #
   # Keys are a program's desktop entry (the .desktop files in
   # /run/current-system/sw/share/applications and
@@ -39,19 +39,14 @@ let
   duplicateTypes = lib.filter (t: lib.count (x: x == t) allTypes > 1) (lib.unique allTypes);
 in
 {
-  # Files: mounting removable drives, the file manager and the default
-  # programs to open files with. Shared by all desktops.
+  # Files: mounting removable drives and the default programs to open files
+  # with. Shared by all desktops; the file manager comes with the desktop
+  # (Thunar in desktop/hyprland.nix, Nautilus with Gnome).
 
   # Mounting USB drives and phones, trash and other functionality for
   # file managers.
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-
-  # File manager. xfconf stores Thunar's settings, tumbler creates the
-  # thumbnails of images.
-  programs.thunar.enable = true;
-  programs.xfconf.enable = true;
-  services.tumbler.enable = true;
 
   # Viewers (their file types are in openWith above).
   environment.systemPackages = with pkgs; [
