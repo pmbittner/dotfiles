@@ -1,6 +1,6 @@
 # Styling architecture
 
-How the desktop on `perry` gets its colors, fonts, cursor and icons, why it is built this way, and how to change it.
+How the Hyprland desktop (on `perry`) gets its colors, fonts, cursor and icons, why it is built this way, and how to change it. Gnome (on `gucky`) is not themed; it keeps its own look.
 
 **Keep this file up to date:** a commit that changes how styling works (which programs are themed, how they get their colors, new pitfalls) updates this file in the same commit. Changing values, such as the scheme or a font, needs no update here.
 

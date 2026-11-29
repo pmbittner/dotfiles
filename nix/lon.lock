@@ -23,6 +23,17 @@
       "url": "https://github.com/nix-community/lanzaboote/archive/v1.0.0.tar.gz",
       "hash": "sha256-RJmgVDzjRI18BWVogG6wpsl1UCuV6ui8qr4DJ1LfWZ8="
     },
+    "nixos-hardware": {
+      "type": "GitHub",
+      "fetchType": "tarball",
+      "frozen": false,
+      "owner": "NixOS",
+      "repo": "nixos-hardware",
+      "branch": "master",
+      "revision": "ec39df522f291a1da3bee80d3ff67d99c57a17b0",
+      "url": "https://github.com/NixOS/nixos-hardware/archive/ec39df522f291a1da3bee80d3ff67d99c57a17b0.tar.gz",
+      "hash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc="
+    },
     "nixpkgs": {
       "type": "GitHub",
       "fetchType": "tarball",

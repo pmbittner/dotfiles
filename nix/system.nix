@@ -15,4 +15,5 @@ let
 in
 {
   perry = machine "perry";
+  gucky = machine "gucky";
 }

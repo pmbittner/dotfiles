@@ -1,6 +1,11 @@
 # Desktop
 
-How the Hyprland desktop on `perry` is put together and why the tools were chosen. How it looks is described in [STYLE.md](STYLE.md).
+How the desktops are put together and why the tools were chosen. How they look is described in [STYLE.md](STYLE.md).
+
+Each machine chooses its desktop in `nix/hosts/<name>/default.nix` by importing exactly one module of `nix/modules/desktop/` (see [NIX.md](NIX.md)):
+
+- `perry`: Hyprland, the setup described in the rest of this file.
+- `gucky`: Gnome, plain as it comes (`nix/modules/desktop/gnome.nix`): GDM as login screen, Nautilus as file manager (its "Open in terminal" opens kitty), and the Emacs daemon started by systemd. The shared parts of `common.nix` apply as well: the programs, fonts, keyboard layout, default programs and the ZSA keyboard tools. The themes of STYLE.md are Hyprland-only for now; Gnome keeps its own look.
 
 ## Hyprland
 

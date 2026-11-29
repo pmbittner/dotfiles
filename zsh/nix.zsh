@@ -26,7 +26,8 @@ pb-nixos-update () {
 }
 pb-nixos-update-pins () {
   # Updates all sources pinned with lon (nixpkgs, nixpkgs-unstable, stylix,
-  # home-manager) to the newest commit of their branch. The pins are stored in
+  # home-manager, nixos-hardware, waybar-pokemon) to the newest commit of
+  # their branch. The pins are stored in
   # nix/lon.lock. Sources marked as frozen there (lanzaboote) are skipped.
   # Afterwards, review the change with `config diff nix/lon.lock`, then run
   # pb-nixos-rebuild-switch and commit the lock file.
