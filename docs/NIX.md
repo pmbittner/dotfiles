@@ -82,7 +82,7 @@ Secure Boot via lanzaboote is disabled for now (in the Windows dual boot, some g
 
 - The NixOS config cannot be built on the Mac. `nix-instantiate --parse <file>.nix` checks the syntax only.
 - Real checks (option names, conflicting definitions) happen on the machine with `pb-nixos-rebuild-switch`.
-- **Checking that a change does not change a machine:** build it with `nixos-rebuild build --file ~/nix/system.nix --attr <name>` and compare the result with the running system: `nix store diff-closures /run/current-system ./result` lists every changed package (nothing if identical).
+- **Checking that a change does not change a machine:** build it with `nixos-rebuild build --file ~/nix/system.nix --attr <name>` and compare the result with the running system: `nix --extra-experimental-features nix-command store diff-closures /run/current-system ./result` lists every changed package (nothing if identical). Packages added to the config since the last switch show up there too.
 - If a rebuild fails or something is wrong after it, the boot menu and `pb-nixos-show-generations` allow going back to a previous generation.
 
 # Why no flakes?
