@@ -226,11 +226,12 @@ The region stays active afterwards."
   ;; 'doom-tokyo-night-storm
   ;; 'catppuccin
   ;; 'doom-one
-  'doom-one-light
+  ;; 'doom-one-light
   ;; 'doom-material
   ;; 'doom-ayu-light
   ;; 'doom-bluloco-dark
-  ;; 'everforest-soft-dark
+  'everforest-soft-dark
+  ;; 'everforest-hard-dark
   ;; 'everforest-hard-light
   ;; 'doom-vibrant
   ;; 'doom-nova
