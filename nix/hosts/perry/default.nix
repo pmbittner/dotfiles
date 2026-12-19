@@ -1,5 +1,5 @@
 # perry: desktop PC with an Nvidia card and two monitors, Hyprland.
-{ username, ... }:
+{ pkgs, unstable, username, ... }:
 {
   imports = [
     # Results of the hardware scan (`nixos-generate-config --show-hardware-config`).
@@ -50,4 +50,9 @@
   # `man configuration.nix`).
   system.stateVersion = "25.11";
   home-manager.users.${username}.home.stateVersion = "25.11";
+
+  users.users.${username}.packages = with pkgs; [
+    unstable.opencode-desktop
+    thunderbird
+  ];
 }
