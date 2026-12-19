@@ -3,17 +3,16 @@ let
   # Monitor names are set per machine in hosts/<name>/default.nix (dotfiles.monitors).
   monitors = osConfig.dotfiles.monitors;
 
-  # Both bars get the same height. Without it, each bar is only as high as its
-  # content, so the main bar (larger icons) would be higher than the second one.
-  # It must be at least as high as the content of the main bar, otherwise that
-  # bar grows beyond this value and the heights differ again.
+  # The bar is fixed to this height, since without it the window is only as
+  # high as its content. It must be at least as high as the content (large
+  # icons plus pill padding), otherwise the content is clipped.
   barHeight = 40;
 in
 {
   # Slim, floating status bar. Hyprland autostarts waybar (see hyprland.lua).
-  # Two bars:
-  #   - main monitor: workspaces | clock | system status
-  #   - left monitor: workspaces only
+  # One bar on the main monitor: workspaces | clock | system status.
+  # (A second bar for the left monitor, workspaces only, is kept commented
+  # out below.)
   #
   # Colors and font come from stylix (see ../style.nix), which defines
   # the CSS colors @base00 ... @base0F. The layout CSS below is our own.
@@ -149,23 +148,22 @@ in
         background: transparent;
       }
 
-      /* Each group is a pill. The left bar (second monitor) only has a left
-         group, so center and right are limited to the main bar. Otherwise
-         the empty groups would show up as small empty pills. The bar name
-         from the settings is a css class of the window. */
+      /* Each group is a pill. Empty groups would show up as small empty
+         pills, so center and right are scoped to the main bar (the bar name
+         from the settings is a css class of the window). If the second bar is
+         re-enabled, it only has a left group, so these rules cover it. */
       window#waybar .modules-left,
       window#waybar.main .modules-center,
       window#waybar.main .modules-right {
         background: alpha(@base00, 0.92);
         color: @base05;
         border-radius: 10px;
-        /* The bar window is only as high as its content, so tall icon glyphs
-           (like the wifi icon) are cut off without vertical room here. */
         padding: 4px 10px;
       }
 
-      /* The left bar (second monitor) has no modules in the right group. Make
-         sure that it takes up no space and draws nothing. */
+      /* If the second bar (left monitor) is re-enabled, it has no modules in
+         the center and right groups. Make sure those take up no space and
+         draw nothing. */
       window#waybar.left .modules-center,
       window#waybar.left .modules-right {
         background: none;
