@@ -16,9 +16,6 @@ in
   # The machine's name is also its attribute in ../../system.nix.
   networking.hostName = "gucky";
 
-  # Printing (CUPS).
-  services.printing.enable = true;
-
   # Programs only needed on this machine, in addition to the shared ones in
   # common.nix.
   users.users.${username}.packages = with pkgs; [
