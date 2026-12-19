@@ -4,13 +4,12 @@
     "home-manager": {
       "type": "GitHub",
       "fetchType": "tarball",
-      "frozen": false,
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "release-26.05",
-      "revision": "db7d5e2332710f5abb088f6b5de927d7f9511b35",
-      "url": "https://github.com/nix-community/home-manager/archive/db7d5e2332710f5abb088f6b5de927d7f9511b35.tar.gz",
-      "hash": "sha256-f+kOxEmOUnQazVAmGg0i8hzwgd1kX/geY+k/Dpheye8="
+      "revision": "8427ce843886296bcba163ed3c6ed4368a676362",
+      "url": "https://github.com/nix-community/home-manager/archive/8427ce843886296bcba163ed3c6ed4368a676362.tar.gz",
+      "hash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M="
     },
     "lanzaboote": {
       "type": "GitHub",
@@ -26,57 +25,52 @@
     "nixos-hardware": {
       "type": "GitHub",
       "fetchType": "tarball",
-      "frozen": false,
       "owner": "NixOS",
       "repo": "nixos-hardware",
       "branch": "master",
-      "revision": "ec39df522f291a1da3bee80d3ff67d99c57a17b0",
-      "url": "https://github.com/NixOS/nixos-hardware/archive/ec39df522f291a1da3bee80d3ff67d99c57a17b0.tar.gz",
-      "hash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc="
+      "revision": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+      "url": "https://github.com/NixOS/nixos-hardware/archive/30df15cf202a5afb53eb10139ae6b8dc7ab2c920.tar.gz",
+      "hash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368="
     },
     "nixpkgs": {
       "type": "GitHub",
       "fetchType": "tarball",
-      "frozen": false,
       "owner": "NixOS",
       "repo": "nixpkgs",
       "branch": "nixos-26.05",
-      "revision": "0d9e9b832d03ac387417e16ce1febf73b2e631e1",
-      "url": "https://github.com/NixOS/nixpkgs/archive/0d9e9b832d03ac387417e16ce1febf73b2e631e1.tar.gz",
-      "hash": "sha256-9+n3ReS2y9xS199LoJjKUWHwZrISGHWgkD/LUZTDZyA="
+      "revision": "048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c",
+      "url": "https://github.com/NixOS/nixpkgs/archive/048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c.tar.gz",
+      "hash": "sha256-pv6XUMHcBT2kuCpkmNAsArwMfWVDijc7woXOC/LqjFI="
     },
     "nixpkgs-unstable": {
       "type": "GitHub",
       "fetchType": "tarball",
-      "frozen": false,
       "owner": "NixOS",
       "repo": "nixpkgs",
       "branch": "nixos-unstable",
-      "revision": "a7868a727837f3c09cee2ce0ca671c76b1589fed",
-      "url": "https://github.com/NixOS/nixpkgs/archive/a7868a727837f3c09cee2ce0ca671c76b1589fed.tar.gz",
-      "hash": "sha256-KgItSKML8Xvte0B7/uGnBDsYzSnnKHcOaiUbgWBXLXw="
+      "revision": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "url": "https://github.com/NixOS/nixpkgs/archive/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6.tar.gz",
+      "hash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="
     },
     "stylix": {
       "type": "GitHub",
       "fetchType": "tarball",
-      "frozen": false,
       "owner": "nix-community",
       "repo": "stylix",
       "branch": "release-26.05",
-      "revision": "078d8f7f514bbe4987a754eb4a2d9e7088e9867a",
-      "url": "https://github.com/nix-community/stylix/archive/078d8f7f514bbe4987a754eb4a2d9e7088e9867a.tar.gz",
-      "hash": "sha256-ODfnSwAhOl727PhoZu5N3CwTAK8ykDX1Sm5+VD8d3Fk="
+      "revision": "dfb8f93ee16d817811363b26c64d9e59bec03c5b",
+      "url": "https://github.com/nix-community/stylix/archive/dfb8f93ee16d817811363b26c64d9e59bec03c5b.tar.gz",
+      "hash": "sha256-/odhJRZ0iueFk7Ik25/KTZJlgjtNPdzZPdG7KO2FWhM="
     },
     "waybar-pokemon": {
       "type": "GitHub",
       "fetchType": "tarball",
-      "frozen": false,
       "owner": "pmbittner",
       "repo": "waybar-pokemon",
       "branch": "main",
-      "revision": "bf6b0b1bb7bc0df49cc06a13dbddf88f0a499ca1",
-      "url": "https://github.com/pmbittner/waybar-pokemon/archive/bf6b0b1bb7bc0df49cc06a13dbddf88f0a499ca1.tar.gz",
-      "hash": "sha256-SI6SV09pHCBHjQ2D/8eJqfqpz0ZoIBuibOpbmWOxFv0="
+      "revision": "ee69eb84305767ff19ce241c1ad1638edf56f1de",
+      "url": "https://github.com/pmbittner/waybar-pokemon/archive/ee69eb84305767ff19ce241c1ad1638edf56f1de.tar.gz",
+      "hash": "sha256-myuXIZkLhMwGUDXziMib432DyCffr3yt9EjqwyJlwl8="
     }
   }
 }
