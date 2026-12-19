@@ -65,5 +65,6 @@ pb-nix-steam-run () {
   env NIXPKGS_ALLOW_UNFREE=1 nix-shell -p steam-run --run "steam-run $@"
 }
 alias nrs="pb-nixos-rebuild-switch"
+alias nu="pb-nixos-update"
 alias ngc="pb-nixos-garbage-collection"
 alias nsr="pb-nix-shell-run"
