@@ -31,7 +31,6 @@ in
     [ # Pinned with lon (see above)
       "${sources.home-manager}/nixos" # used in modules/home.nix
 
-      ./modules/hardware/keyboard.nix
       ./modules/files.nix
       ./modules/network.nix
       ./modules/bluetooth.nix

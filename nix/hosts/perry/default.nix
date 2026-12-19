@@ -5,6 +5,7 @@
     # Results of the hardware scan (`nixos-generate-config --show-hardware-config`).
     ./hardware-configuration.nix
     ../../common.nix
+    ../../modules/hardware/zsa-keyboard.nix
     ../../modules/hardware/nvidia.nix
     ../../modules/desktop/hyprland.nix
   ];
