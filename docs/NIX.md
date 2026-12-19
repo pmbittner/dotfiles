@@ -99,7 +99,7 @@ Flakes came out of a Nix design proposal around 2019. They address four problems
    - `nix run github:owner/repo` (run a program straight from a repository)
 4. **Composition and sharing.** Because the interface is standard, one flake can use another as an input without knowing how it's built. That's how most of the ecosystem (home-manager, stylix, Hyprland) is distributed today.
 
-One caveat: flakes are still marked "experimental" in upstream Nix and have to be enabled explicitly, even though they're widely used. I can't search the web in this session, so it's worth checking whether that changed recently.
+One caveat: flakes are still marked "experimental" in upstream Nix and have to be enabled explicitly, even though they're widely used.
 
 ## What we would gain now
 
