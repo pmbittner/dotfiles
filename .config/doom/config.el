@@ -1522,7 +1522,7 @@ revert-buffer) to be asked again."
 
   (if (eq system-type 'darwin)
     (setq TeX-view-program-selection '((output-pdf "open")))
-    (setq TeX-view-program-selection '((output-pdf "Evince"))))
+    (setq TeX-view-program-selection '((output-pdf "xdg-open"))))
   (setq TeX-newline-function #'electric-indent-just-newline)
   ;; (electric-indent-local-mode)
 
