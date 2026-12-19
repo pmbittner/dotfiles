@@ -22,13 +22,13 @@ fork() {
 
 alias u="cd .."
 
-## Fuzzy finder to change the current directory to the directory of a file.
-## This searches in the current directory.
+## Fuzzy finder to open a file.
+## Fuzzy search starts at the current directory.
 f() {
   file_path=$(sk)
   pb-open "${file_path}"
 }
-## This searches from home directory.
+## Same as f but searches from home directory.
 F() {
   ## sk always searches files from the current directory.
   ## Since we want to search all files, we have to go to the root directory first.
