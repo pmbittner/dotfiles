@@ -33,8 +33,39 @@ doomElispArgsClear () {
   echo "${DOOM_ELISP_ARGS_DISCLAIMER}" > "${DOOM_ELISP_ARGS_FILE}"
 }
 # Sets the elisp arguments to the given code as string.
+# The generated file also registers a one-shot hook that restores the
+# placeholder (doomElispArgsClear) once Emacs has read it, so a later
+# invocation can reuse the file. The hook fires on the startup frame (the
+# file is loaded on every frame creation, including the first), which is
+# always after the code above has run. The placeholder (not an empty file)
+# is restored so that Doom's `load!' (which only loads a file once) keeps
+# re-loading the file when it gets new contents.
 doomElispArgsSet () {
-  echo "${DOOM_ELISP_ARGS_DISCLAIMER}\n${1}\n(message \"[ELISP ARGS] Started with custom elisp arguments!\")" > "${DOOM_ELISP_ARGS_FILE}"
+  # The placeholder as an Elisp string literal: newlines become \n (two chars)
+  # so the generated code is valid Elisp (a raw newline inside a string is not).
+  local elisp_disclaimer=${DOOM_ELISP_ARGS_DISCLAIMER//$'\n'/\\n}
+  {
+    echo "${DOOM_ELISP_ARGS_DISCLAIMER}"
+    echo ""
+    # A one-shot hook that restores the placeholder once Emacs has read this
+    # file, so a later invocation can reuse it. It is a named function (not an
+    # anonymous lambda) so remove-hook can find and drop it: a fresh lambda on
+    # every load would never be `eq' to the hooked one, and the hook would
+    # accumulate on each new frame.
+    echo "(defun pb/dynamic-args-self-clear (_frame)"
+    echo "  (remove-hook 'after-make-frame-functions"
+    echo "               #'pb/dynamic-args-self-clear)"
+    # printf, not echo: echo would interpret the \n escapes in elisp_disclaimer
+    # and turn them back into raw newlines (invalid in an Elisp string).
+    printf '%s\n' "  (write-region \"${elisp_disclaimer}\" nil \"${DOOM_ELISP_ARGS_FILE}\"))"
+    echo "(add-hook 'after-make-frame-functions #'pb/dynamic-args-self-clear)"
+    echo ""
+    # The user's lisp is written as-is. For the only caller (open-emacs-at) it
+    # is always real Elisp, so no quoting is needed.
+    echo "${1}"
+    echo ""
+    echo "(message \"[ELISP ARGS] Started with custom elisp arguments!\")"
+  } > "${DOOM_ELISP_ARGS_FILE}"
 }
 
 #### [EMACS SERVER STUFF] ####
@@ -52,24 +83,16 @@ emacs-restart-server() {
 emacs-sync() {
   pb-emacs-kill
   doom sync
-  # if [ -f "$DISABLE_EMACS_SERVER_USAGE_FILE" ]
-  # then
-  # else
-    emacs-start-server
-  # fi
+  emacs-start-server
 }
 
 #### [LAUNCHING EMACS] ####
 
-# We alias emacsclient with some default arguments.
+# emacsclient with a default alternate editor: if the server is not running
+# yet, start a standalone emacs instead of failing. The client runs in the
+# background (it exits as soon as it has talked to the server).
 my-emacsclient-alias() {
-  # if [ -f "$DISABLE_EMACS_SERVER_USAGE_FILE" ]
-  # then
-    # (cd "$@" ; emacs &!)
-  # else
-    # emacs-start-server
-    command emacsclient --reuse-frame --alternate-editor='emacs' "$@" &!
-  # fi
+  command emacsclient --alternate-editor='emacs' "$@" &!
 }
 
 my-emacs-alias() {
@@ -99,9 +122,9 @@ open-emacs-at() {
 
   local editor="$1"
   if [ $# -eq 1 ]; then
-    # There was no directory argument, just invoke emacsclient.
+    # There was no item argument, just start emacs (with the editor's defaults).
     $editor
-    return 1
+    return 0
   fi
 
   # Otherwise, there was at least one argument
@@ -121,12 +144,9 @@ open-emacs-at() {
       doomElispArgsSet "${lisp}"
       echo "Starting emacs with the following lisp arguments:"
       doomElispArgsShow
-      # touch "${abs_dir}/.projectile" # Maybe we can find a less intrusive way to temporarily make these dirs projects?
+      # The generated args file clears itself once emacs has read it (see
+      # doomElispArgsSet), so no sleep or background job is needed here.
       $editor
-      # Asynchronously wait for 2s and reset our arguments afterwards
-      # to leave a clean place behind and not sabotage future invocations.
-      # TODO: Can we reuse doomEmacsArgsClear here instead of having to inline it?
-      sh -c "sleep 2s ; echo '${DOOM_ELISP_ARGS_DISCLAIMER}' > '${DOOM_ELISP_ARGS_FILE}'" & # ; hyprctl notify 1 2000 0 'cleared elisp args'
     else
       echo "'$item' exists, but is neither a regular file nor a directory."
       echo "This is not yet supported."
