@@ -73,6 +73,10 @@ Secure Boot via lanzaboote is disabled for now (in the Windows dual boot, some g
 
 **Leftovers when switching lanzaboote off:** lanzaboote writes unified kernel images to `/boot/EFI/Linux/` (one `.efi` per generation, shown as extra boot entries with titles like `NixOS <release> (Linux <version>) (Generation N, ...)`). The normal boot loader installer neither knows nor removes them, so they stay after lanzaboote is disabled, and neither deleting generations nor rebuilding removes them. Delete them once, as root, since `/boot` is only readable by root and the shell must expand the pattern as root: `sudo sh -c 'rm /boot/EFI/Linux/nixos-generation-*.efi'`. Check beforehand with `bootctl list` that the default entry is not one of them. Then rebuild, which also removes the kernels they referenced from `/boot/EFI/nixos`.
 
+## GPU (NVIDIA)
+
+perry's NVIDIA card uses the open kernel module. Its suspend/resume handling (the driver must save and restore video memory across an S3 sleep, otherwise the screen comes back frozen) is configured in `nix/modules/hardware/nvidia.nix` via `hardware.nvidia.powerManagement.enable`. That single switch does the whole job: it tells the nixpkgs nvidia module to use the open module's kernel suspend notifiers (no `/proc/driver/nvidia/suspend` systemd services) and to set the two module parameters that make video memory preservation work. Leave it on when upgrading the driver or nixpkgs.
+
 ## The boot menu and old generations
 
 - The boot menu shows at most the newest 5 generations (`configurationLimit` in `common.nix`). Deleting generations with `nix-env --delete-generations` does **not** update the menu; the next rebuild does, or `pb-nixos-delete-outdated-generations`, which refreshes it itself.
