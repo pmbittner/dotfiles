@@ -1,29 +1,6 @@
 #
 # This file contains a small shell library that I use to start emacs.
 #
-# DEPRECATED COMMENTS:
-# We use the following file as a variable to toggle whether we run emacs as a standalone tool or as a client/server.
-# DISABLE_EMACS_SERVER_USAGE_FILE="$HOME/.local/state/paul_disables_emacs_server_usage" emacs-toggle-server() {
-#   if [ -f "$DISABLE_EMACS_SERVER_USAGE_FILE" ]
-#   then
-#     rm "$DISABLE_EMACS_SERVER_USAGE_FILE"
-#     echo "START emacs server mode"
-#     emacs-start-server
-#   else
-#     touch "$DISABLE_EMACS_SERVER_USAGE_FILE"
-#     echo "STOP emacs server mode. Running servers are terminated."
-#     pb-emacs-kill
-#   fi
-# }
-# is-emacs-server() {
-#   if [ -f "$DISABLE_EMACS_SERVER_USAGE_FILE" ]
-#   then
-#     echo "No, emacs will be run as standalone."
-#   else
-#     echo "Yes, emacs will run as client."
-#   fi
-# }
-#
 
 #### [ELISP ARGS FOR (DOOM) EMACS] ####
 # I did not found an existing way to pass some elisp code to
