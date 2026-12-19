@@ -22,7 +22,7 @@ pb-nixos-rebuild-switch () {
   fi
 }
 pb-nixos-update () {
-  pb-nixos-update-pins && pb-nixos-rebuild-switch
+  pb-nixos-update-pins ; pb-nixos-rebuild-switch
 }
 pb-nixos-update-pins () {
   # Updates all sources pinned with lon (nixpkgs, nixpkgs-unstable, stylix,
